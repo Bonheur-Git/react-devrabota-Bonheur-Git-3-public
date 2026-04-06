@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — ДевРабота</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page--gray">
+
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="login-section">
+      <div class="login-card">
+        <h1 class="login-card__title">Вход в аккаунт</h1>
+        <p class="login-card__subtitle">Войдите, чтобы сохранять вакансии и откликаться на них</p>
+
+        <form action="#" method="post">
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" type="email" id="email" name="email" placeholder="example@mail.ru" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="password">Пароль</label>
+            <input class="form__input" type="password" id="password" name="password" placeholder="Введите пароль" required>
+          </div>
+          <button class="form__submit" type="submit">Войти</button>
+        </form>
+
+        <div class="login-card__city">
+          <div class="login-card__city-label">Популярная категория</div>
+          <a class="login-card__city-link" href="main.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Frontend разработка
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

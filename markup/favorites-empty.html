@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Избранное — ДевРабота</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="favorites-page" style="display:flex;flex-direction:column;min-height:100vh;">
+
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="header__nav-list">
+          <li>
+            <a class="header__user-pill" href="favorites.html">
+              <div class="header__avatar-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              </div>
+              <span>user@mail.ru</span>
+            </a>
+          </li>
+          <li>
+            <a class="header__fav-pill" href="favorites.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#6C5CE7" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="header__fav-count">0</span>
+            </a>
+          </li>
+          <li><button class="header__signout-btn">Выйти</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex:1;display:flex;flex-direction:column;">
+    <div class="favorites-empty">
+      <div class="favorites-empty__icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h1 class="favorites-empty__title">Нет избранных вакансий</h1>
+      <p class="favorites-empty__text">Добавляйте интересные вакансии в избранное, нажимая на значок сердца на карточке</p>
+      <a href="main.html" class="favorites-empty__btn">Смотреть вакансии</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+    <p class="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+  </footer>
+
+</body>
+</html>

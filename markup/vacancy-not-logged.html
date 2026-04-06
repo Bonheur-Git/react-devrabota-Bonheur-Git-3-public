@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React-разработчик — Яндекс — ДевРабота</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="vacancy-page">
+
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="header__nav-list">
+          <li><a href="login.html" class="header__login-btn">Войти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="vacancy-hero">
+    <div class="vacancy-hero__inner">
+      <div class="vacancy-hero__top">
+        <img class="vacancy-hero__logo" src="img/yandex.svg" alt="Яндекс">
+        <div class="vacancy-hero__meta">
+          <span class="vacancy-premium">Популярное</span>
+          <h1 class="vacancy-title">React-разработчик</h1>
+          <div class="vacancy-company">Яндекс · Москва / Удалённо</div>
+        </div>
+      </div>
+
+      <div class="vacancy-hero__tags">
+        <span class="vacancy-tag">React</span>
+        <span class="vacancy-tag">TypeScript</span>
+        <span class="vacancy-tag">Redux</span>
+        <span class="vacancy-tag">Webpack</span>
+        <span class="vacancy-tag vacancy-tag--type">Полная занятость</span>
+        <span class="vacancy-tag vacancy-tag--type">Гибрид</span>
+      </div>
+
+      <div class="vacancy-hero__actions">
+        <a href="login.html" class="vacancy-apply-btn" style="display:inline-block;text-align:center">Войдите чтобы откликнуться</a>
+        <div class="vacancy-salary-big">280 000 ₽/мес</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vacancy-body">
+    <div class="vacancy-main">
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">О вакансии</div>
+        <p class="vacancy-desc">Мы ищем опытного React-разработчика в команду Яндекс.Маркета. Вы будете работать над высоконагруженными интерфейсами, которыми пользуются миллионы людей каждый день.</p>
+      </div>
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">Требования</div>
+        <ul class="vacancy-list">
+          <li>Опыт коммерческой разработки на React от 3 лет</li>
+          <li>Уверенное знание TypeScript</li>
+          <li>Опыт работы с Redux / Redux Toolkit</li>
+          <li>Понимание принципов работы браузера и оптимизации производительности</li>
+          <li>Опыт написания unit и интеграционных тестов</li>
+        </ul>
+      </div>
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">
+          Отзывы о компании
+          <span style="font-size:14px;color:var(--gray-text);font-weight:400;margin-left:8px">(4 отзыва)</span>
+        </div>
+
+        <div class="review-item">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Алексей">
+          <div style="flex:1">
+            <div class="review-author">Алексей</div>
+            <div class="review-date">Март 2026</div>
+            <p class="review-text">Отличная компания для роста. Хорошие задачи, адекватное руководство. Есть возможность работать удалённо.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding:20px;background:var(--accent-light);border-radius:var(--radius);text-align:center">
+          <p style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px">Войдите, чтобы оставить отзыв о компании</p>
+          <a href="login.html" style="background:var(--accent);color:#fff;border-radius:8px;padding:9px 20px;font-size:14px;font-weight:700;display:inline-block">Войти</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="vacancy-sidebar">
+      <div class="vacancy-info-card">
+        <div class="vacancy-info-card__title">Детали вакансии</div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Зарплата</span>
+          <span class="vacancy-info-row__value" style="color:var(--accent)">280 000 ₽/мес</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Формат</span>
+          <span class="vacancy-info-row__value">Гибрид</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Занятость</span>
+          <span class="vacancy-info-row__value">Полная</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Опыт</span>
+          <span class="vacancy-info-row__value">3–6 лет</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Город</span>
+          <span class="vacancy-info-row__value">Москва</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="near-section">
+    <div class="near-section__inner">
+      <h2 class="near-section__title">Похожие вакансии</h2>
+      <div class="near-grid">
+        <article class="job-card">
+          <div class="job-card__company">VK</div>
+          <div class="job-card__title"><a href="vacancy-not-logged.html">Vue.js Developer</a></div>
+          <div class="job-card__tags"><span class="job-card__tag">Vue 3</span><span class="job-card__tag job-card__tag--type">Удалённо</span></div>
+          <div class="job-card__footer"><div class="job-card__salary">220 000 ₽ <span class="job-card__salary-period">/мес</span></div></div>
+        </article>
+        <article class="job-card">
+          <div class="job-card__company">Авито</div>
+          <div class="job-card__title"><a href="vacancy-not-logged.html">Frontend Engineer</a></div>
+          <div class="job-card__tags"><span class="job-card__tag">React</span><span class="job-card__tag job-card__tag--type">Гибрид</span></div>
+          <div class="job-card__footer"><div class="job-card__salary">250 000 ₽ <span class="job-card__salary-period">/мес</span></div></div>
+        </article>
+        <article class="job-card">
+          <div class="job-card__company">Тинькофф</div>
+          <div class="job-card__title"><a href="vacancy-not-logged.html">UI-разработчик</a></div>
+          <div class="job-card__tags"><span class="job-card__tag">Angular</span><span class="job-card__tag job-card__tag--type">Офис</span></div>
+          <div class="job-card__footer"><div class="job-card__salary">190 000 ₽ <span class="job-card__salary-period">/мес</span></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

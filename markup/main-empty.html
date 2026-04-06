@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДевРабота — IT вакансии</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .main-page { display: flex; flex-direction: column; min-height: 100vh; }
+  </style>
+</head>
+<body>
+<div class="main-page">
+
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="header__nav-list">
+          <li><a href="login.html" class="header__login-btn">Войти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="category-picker">
+    <div class="category-picker__list">
+      <button class="cat-tab is-active">Frontend</button>
+      <button class="cat-tab">Backend</button>
+      <button class="cat-tab">Fullstack</button>
+      <button class="cat-tab">Mobile</button>
+      <button class="cat-tab">DevOps</button>
+    </div>
+  </div>
+
+  <main style="flex:1">
+    <div class="jobs-grid">
+      <div class="jobs-grid__header">
+        <h1 class="jobs-grid__title">Frontend</h1>
+        <p class="jobs-grid__subtitle">0 вакансий</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;text-align:center">
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.2" style="margin-bottom:24px">
+          <rect x="2" y="7" width="20" height="14" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+          <line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        <h2 style="font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)">Вакансий пока нет</h2>
+        <p style="font-size:15px;color:var(--gray-text);max-width:320px;line-height:1.6">В этой категории нет доступных вакансий. Попробуйте выбрать другую категорию.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+    <p class="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+  </footer>
+
+</div>
+</body>
+</html>

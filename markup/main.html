@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДевРабота — IT вакансии</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .main-page { display: flex; flex-direction: column; min-height: 100vh; }
+  </style>
+</head>
+<body>
+<div class="main-page">
+
+  <!-- HEADER (авторизованный) -->
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="header__nav-list">
+          <li>
+            <a class="header__user-pill" href="favorites.html">
+              <div class="header__avatar-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              </div>
+              <span>user@mail.ru</span>
+            </a>
+          </li>
+          <li>
+            <a class="header__fav-pill" href="favorites.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#6C5CE7" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="header__fav-count">3</span>
+            </a>
+          </li>
+          <li><button class="header__signout-btn">Выйти</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="category-picker">
+    <div class="category-picker__list">
+      <button class="cat-tab is-active">Frontend</button>
+      <button class="cat-tab">Backend</button>
+      <button class="cat-tab">Fullstack</button>
+      <button class="cat-tab">Mobile</button>
+      <button class="cat-tab">DevOps</button>
+    </div>
+  </div>
+
+  <main style="flex:1">
+    <div class="jobs-grid">
+      <div class="jobs-grid__header">
+        <h1 class="jobs-grid__title">Frontend</h1>
+        <p class="jobs-grid__subtitle">4 вакансии</p>
+      </div>
+      <div class="cards-grid">
+
+        <article class="job-card">
+          <div class="job-card__premium">Популярное</div>
+          <button class="job-card__bookmark-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <img class="job-card__logo" src="img/yandex.svg" alt="Яндекс">
+          <div class="job-card__company">Яндекс</div>
+          <div class="job-card__title"><a href="vacancy.html">React-разработчик</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">React</span>
+            <span class="job-card__tag">TypeScript</span>
+            <span class="job-card__tag">Redux</span>
+            <span class="job-card__tag job-card__tag--type">Полная занятость</span>
+          </div>
+          <div class="job-card__footer">
+            <div>
+              <div class="job-card__salary">280 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+              <div class="job-card__rating">
+                <div style="position:relative;width:70px;height:13px">
+                  <div style="position:absolute;inset:0;display:flex;gap:2px;fill:#E5E7EB">
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                  </div>
+                  <div style="position:absolute;inset:0;display:flex;gap:2px;fill:#6C5CE7;overflow:hidden;width:96%">
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                  </div>
+                </div>
+                <span>4.8</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <button class="job-card__bookmark-btn is-saved">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6C5CE7" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <img class="job-card__logo" src="img/vk.svg" alt="VK">
+          <div class="job-card__company">VK</div>
+          <div class="job-card__title"><a href="vacancy.html">Vue.js Developer</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">Vue 3</span>
+            <span class="job-card__tag">JavaScript</span>
+            <span class="job-card__tag job-card__tag--type">Удалённо</span>
+          </div>
+          <div class="job-card__footer">
+            <div>
+              <div class="job-card__salary">220 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+              <div class="job-card__rating">
+                <div style="position:relative;width:70px;height:13px">
+                  <div style="position:absolute;inset:0;display:flex;gap:2px;fill:#E5E7EB">
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                  </div>
+                  <div style="position:absolute;inset:0;display:flex;gap:2px;fill:#6C5CE7;overflow:hidden;width:90%">
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                    <svg viewBox="0 0 13 12" width="13" height="13"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+                  </div>
+                </div>
+                <span>4.5</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <button class="job-card__bookmark-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <img class="job-card__logo" src="img/avito.svg" alt="Авито">
+          <div class="job-card__company">Авито</div>
+          <div class="job-card__title"><a href="vacancy.html">Frontend Engineer</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">React</span>
+            <span class="job-card__tag">CSS</span>
+            <span class="job-card__tag job-card__tag--type">Гибрид</span>
+          </div>
+          <div class="job-card__footer">
+            <div>
+              <div class="job-card__salary">250 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <button class="job-card__bookmark-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <img class="job-card__logo" src="img/tbank.svg" alt="Тинькофф">
+          <div class="job-card__company">Тинькофф</div>
+          <div class="job-card__title"><a href="vacancy.html">UI-разработчик</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">Angular</span>
+            <span class="job-card__tag">TypeScript</span>
+            <span class="job-card__tag job-card__tag--type">Офис</span>
+          </div>
+          <div class="job-card__footer">
+            <div>
+              <div class="job-card__salary">190 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+    <p class="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+  </footer>
+
+</div>
+</body>
+</html>

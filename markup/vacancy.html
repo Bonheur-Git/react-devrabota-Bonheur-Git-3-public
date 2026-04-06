@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React-разработчик — Яндекс — ДевРабота</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="vacancy-page">
+
+  <header class="header">
+    <div class="container">
+      <a class="header__logo-link" href="main.html">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+            <path d="M6 9L9 12L14 8" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">ДЕВРАБОТА</div>
+          <div class="logo-sub">IT ВАКАНСИИ</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="header__nav-list">
+          <li>
+            <a class="header__user-pill" href="favorites.html">
+              <div class="header__avatar-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              </div>
+              <span>user@mail.ru</span>
+            </a>
+          </li>
+          <li>
+            <a class="header__fav-pill" href="favorites.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#6C5CE7" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="header__fav-count">3</span>
+            </a>
+          </li>
+          <li><button class="header__signout-btn">Выйти</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="vacancy-hero">
+    <div class="vacancy-hero__inner">
+      <div class="vacancy-hero__top">
+        <img class="vacancy-hero__logo" src="img/yandex.svg" alt="Яндекс">
+        <div class="vacancy-hero__meta">
+          <span class="vacancy-premium">Популярное</span>
+          <h1 class="vacancy-title">React-разработчик</h1>
+          <div class="vacancy-company">Яндекс · Москва / Удалённо</div>
+        </div>
+      </div>
+
+      <div class="vacancy-hero__tags">
+        <span class="vacancy-tag">React</span>
+        <span class="vacancy-tag">TypeScript</span>
+        <span class="vacancy-tag">Redux</span>
+        <span class="vacancy-tag">Webpack</span>
+        <span class="vacancy-tag vacancy-tag--type">Полная занятость</span>
+        <span class="vacancy-tag vacancy-tag--type">Гибрид</span>
+      </div>
+
+      <div class="vacancy-hero__actions">
+        <button class="vacancy-apply-btn">Откликнуться</button>
+        <button class="vacancy-save-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Сохранить
+        </button>
+        <div class="vacancy-salary-big">280 000 ₽/мес</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="vacancy-body">
+    <div class="vacancy-main">
+
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">О вакансии</div>
+        <p class="vacancy-desc">Мы ищем опытного React-разработчика в команду Яндекс.Маркета. Вы будете работать над высоконагруженными интерфейсами, которыми пользуются миллионы людей каждый день. В команде ценятся инициативность, технические знания и умение объяснять сложные вещи простыми словами.</p>
+      </div>
+
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">Требования</div>
+        <ul class="vacancy-list">
+          <li>Опыт коммерческой разработки на React от 3 лет</li>
+          <li>Уверенное знание TypeScript</li>
+          <li>Опыт работы с Redux / Redux Toolkit</li>
+          <li>Понимание принципов работы браузера и оптимизации производительности</li>
+          <li>Опыт написания unit и интеграционных тестов</li>
+          <li>Знание инструментов сборки: Webpack, Vite</li>
+        </ul>
+      </div>
+
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">Обязанности</div>
+        <ul class="vacancy-list">
+          <li>Разработка и поддержка клиентских интерфейсов на React</li>
+          <li>Участие в проектировании архитектуры фронтенда</li>
+          <li>Code review и менторство junior-разработчиков</li>
+          <li>Взаимодействие с продуктовыми командами и дизайнерами</li>
+        </ul>
+      </div>
+
+
+      <div class="vacancy-card-block">
+        <div class="vacancy-card-block__title">
+          Отзывы о компании
+          <span style="font-size:14px;color:var(--gray-text);font-weight:400;margin-left:8px">(4 отзыва)</span>
+        </div>
+
+        <div class="review-item">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Алексей">
+          <div style="flex:1">
+            <div class="review-author">Алексей</div>
+            <div class="review-stars">
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#E5E7EB"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+            </div>
+            <div class="review-date">Март 2026</div>
+            <p class="review-text">Отличная компания для роста. Хорошие задачи, адекватное руководство. Есть возможность работать удалённо. Из минусов — бюрократия и долгие согласования.</p>
+          </div>
+        </div>
+
+        <div class="review-item">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Мария">
+          <div style="flex:1">
+            <div class="review-author">Мария</div>
+            <div class="review-stars">
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+              <svg viewBox="0 0 13 12" width="14" height="14" fill="#6C5CE7"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg>
+            </div>
+            <div class="review-date">Февраль 2026</div>
+            <p class="review-text">Работаю уже 2 года и очень довольна. Крутые коллеги, интересные проекты. Зарплата выше рынка. Рекомендую!</p>
+          </div>
+        </div>
+
+
+        <div class="review-form">
+          <div class="review-form__title">Оставить отзыв о компании</div>
+          <div class="review-stars-picker">
+            <label title="Отлично"><svg viewBox="0 0 13 12" width="28" height="28" fill="#E5E7EB" style="transition:fill .2s"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg></label>
+            <label title="Хорошо"><svg viewBox="0 0 13 12" width="28" height="28" fill="#E5E7EB" style="transition:fill .2s"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg></label>
+            <label title="Нормально"><svg viewBox="0 0 13 12" width="28" height="28" fill="#E5E7EB" style="transition:fill .2s"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg></label>
+            <label title="Плохо"><svg viewBox="0 0 13 12" width="28" height="28" fill="#E5E7EB" style="transition:fill .2s"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg></label>
+            <label title="Ужасно"><svg viewBox="0 0 13 12" width="28" height="28" fill="#E5E7EB" style="transition:fill .2s"><path fill-rule="evenodd" d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"/></svg></label>
+          </div>
+          <textarea class="review-textarea" placeholder="Расскажите о работе в компании — атмосфера, задачи, рост..."></textarea>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="review-submit">Отправить</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="vacancy-sidebar">
+      <div class="vacancy-info-card">
+        <div class="vacancy-info-card__title">Детали вакансии</div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Зарплата</span>
+          <span class="vacancy-info-row__value" style="color:var(--accent)">280 000 ₽/мес</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Формат</span>
+          <span class="vacancy-info-row__value">Гибрид</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Занятость</span>
+          <span class="vacancy-info-row__value">Полная</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Опыт</span>
+          <span class="vacancy-info-row__value">3–6 лет</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Город</span>
+          <span class="vacancy-info-row__value">Москва</span>
+        </div>
+        <div class="vacancy-info-row">
+          <span class="vacancy-info-row__label">Рейтинг компании</span>
+          <span class="vacancy-info-row__value">⭐ 4.8</span>
+        </div>
+      </div>
+
+      <div class="vacancy-info-card">
+        <div class="vacancy-info-card__title">О компании</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <img src="img/yandex.svg" alt="Яндекс" style="width:40px;height:40px;border-radius:8px;border:1px solid var(--gray-border)">
+          <div>
+            <div style="font-weight:700;font-size:15px">Яндекс</div>
+            <div style="font-size:13px;color:var(--gray-text)">IT / Технологии</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:#444;line-height:1.6">Одна из крупнейших IT-компаний России. Разрабатывает поисковые системы, сервисы и продукты, которыми пользуются десятки миллионов людей.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="near-section">
+    <div class="near-section__inner">
+      <h2 class="near-section__title">Похожие вакансии</h2>
+      <div class="near-grid">
+
+        <article class="job-card">
+          <div class="job-card__company">VK</div>
+          <div class="job-card__title"><a href="vacancy.html">Vue.js Developer</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">Vue 3</span>
+            <span class="job-card__tag">JavaScript</span>
+            <span class="job-card__tag job-card__tag--type">Удалённо</span>
+          </div>
+          <div class="job-card__footer">
+            <div class="job-card__salary">220 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div class="job-card__company">Авито</div>
+          <div class="job-card__title"><a href="vacancy.html">Frontend Engineer</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">React</span>
+            <span class="job-card__tag">CSS</span>
+            <span class="job-card__tag job-card__tag--type">Гибрид</span>
+          </div>
+          <div class="job-card__footer">
+            <div class="job-card__salary">250 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div class="job-card__company">Тинькофф</div>
+          <div class="job-card__title"><a href="vacancy.html">UI-разработчик</a></div>
+          <div class="job-card__tags">
+            <span class="job-card__tag">Angular</span>
+            <span class="job-card__tag">TypeScript</span>
+            <span class="job-card__tag job-card__tag--type">Офис</span>
+          </div>
+          <div class="job-card__footer">
+            <div class="job-card__salary">190 000 ₽ <span class="job-card__salary-period">/мес</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
