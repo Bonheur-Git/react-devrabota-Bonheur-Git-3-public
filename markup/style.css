@@ -400,3 +400,4 @@ ul { list-style: none; }
   transition: background 0.18s;
 }
 .not-found__btn:hover { background: var(--accent-hover); }
+
