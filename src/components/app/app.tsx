@@ -1,28 +1,49 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AppRoute, AuthorizationStatus } from '../../const';
+import { PrivateRoute } from '../private-route/private-route';
+import { FullVacancy, VacanciesList } from '../../types/vacancy';
+import MainPage from '../../pages/main-page/main-page';
+import LoginPage from '../../pages/login-page/login-page';
+import FavoritesPage from '../../pages/favorites-page/favorites-page';
+import VacancyPage from '../../pages/vacancy-page/vacancy-page';
+import NotFoundPage from '../../pages/not-found-page/not-found-page';
 
-import MainPage from "../../pages/main-page/main-page";
-import LoginPage from "../../pages/login-page/login-page";
-import FavoritesPage from "../../pages/favorites-page/favorites-page";
-import VacancyPage from "../../pages/vacancy-page/vacancy-page";
-import NotFoundPage from "../../pages/not-found-page/not-found-page";
+type AppProps = {
+  vacancies: FullVacancy[];
+  vacanciesList: VacanciesList[];
+};
 
-export default function App() {
+function App({ vacancies, vacanciesList }: AppProps) {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <Routes>
-
-        {/* Redirection par défaut */}
-        <Route path="/" element={<MainPage />} />
-
-        {/* Pages */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/vacancy" element={<VacancyPage />} />
-
-        {/* 404 */}
-        <Route path="*" element={<NotFoundPage />} />
-
+        <Route 
+          path={AppRoute.Main} 
+          element={<MainPage vacanciesList={vacanciesList} />} 
+        />
+        <Route path={AppRoute.Login} element={<LoginPage />} />
+        <Route
+          path={AppRoute.Favorites}
+          element={
+            <PrivateRoute authorizationStatus={AuthorizationStatus.NoAuth}>
+              <FavoritesPage />
+            </PrivateRoute>
+          }
+        />
+        {/* ✅ Utilise AppRoute.Vacancy qui contient déjà /vacancy/:id */}
+        <Route
+          path={AppRoute.Vacancy}
+          element={<VacancyPage vacancies={vacancies} />}
+        />
+        <Route path={AppRoute.NotFound} element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
+export default App;
