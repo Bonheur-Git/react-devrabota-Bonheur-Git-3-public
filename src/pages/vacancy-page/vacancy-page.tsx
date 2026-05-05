@@ -1,94 +1,57 @@
-import { useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
+import { Header } from "../../components/header/header";
 import { Logo } from "../../components/logo/logo";
-import { FullVacancy } from "../../types/vacancy";
 import { AppRoute } from "../../const";
+import { useAppSelector, useAppDispatch } from "../../hooks";
+import { addReview } from "../../store/app-slice";
+import { ReviewList } from "../../components/review-list/review-list";
 import { ReviewForm } from "../../components/review-form/review-form";
+import { LoginPrompt } from "../../components/login-prompt/login-prompt";
+import { VacancyDetailsCard } from "../../components/vacancy-details-card/vacancy-details-card";
+import { CompanyInfoCard } from "../../components/company-info-card/company-info-card";
+import { SimilarVacancies } from "../../components/similar-vacancies/similar-vacancies";
+import { getSimilarVacancies, formatSalary } from "../../utils";
 
-type Review = {
-  id: string;
-  author: string;
-  rating: number;
-  date: string;
-  text: string;
-  avatar: string;
-};
-
-type VacancyPageProps = {
-  vacancies: FullVacancy[];
-};
-
-// Avis initiaux (mock)
-const initialReviews: Review[] = [
-  {
-    id: "1",
-    author: "Алексей",
-    rating: 4,
-    date: "Март 2026",
-    text: "Отличная компания для роста. Хорошие задачи, адекватное руководство. Есть возможность работать удалённо. Из минусов — бюрократия и долгие согласования.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
-  },
-  {
-    id: "2",
-    author: "Мария",
-    rating: 5,
-    date: "Февраль 2026",
-    text: "Работаю уже 2 года и очень довольна. Крутые коллеги, интересные проекты. Зарплата выше рынка. Рекомендую!",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
-  }
-];
-
-export default function VacancyPage({ vacancies }: VacancyPageProps) {
+export default function VacancyPage() {
   const { id } = useParams<{ id: string }>();
-  const vacancy = vacancies.find((v) => v.id === id);
-  const [reviews, setReviews] = useState<Review[]>(initialReviews);
-
+  const dispatch = useAppDispatch();
+  
+  // Lire les données depuis Redux
+  const allVacancies = useAppSelector((state) => state.app.vacancies);
+  
+  // Vérifier que id existe avant de chercher
+  const vacancy = id ? allVacancies.find((v) => v.id === id) : undefined;
+  const allReviews = useAppSelector((state) => state.app.reviews);
+  
+  // Filtrer les similarités - vérifier que vacancy existe
+  const similarVacancies = vacancy && id
+    ? getSimilarVacancies(allVacancies, id, vacancy.category, 3)
+    : [];
+  
+  // Simulation du statut d'authentification
+  const isAuthenticated = false; // Changer à true pour tester la connexion et envoyer les commentaires
+  
   if (!vacancy) {
     return <Navigate to={AppRoute.NotFound} />;
   }
 
-  const handleAddReview = (newReview: { rating: number; text: string }) => {
-    const review: Review = {
+  const handleAddReview = (rating: number, text: string) => {
+    const newReview = {
       id: Date.now().toString(),
       author: "Пользователь",
-      rating: newReview.rating,
+      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      rating: rating,
       date: new Date().toLocaleDateString('ru', { month: 'long', year: 'numeric' }),
-      text: newReview.text,
-      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face"
+      text: text,
     };
-    setReviews([review, ...reviews]);
-  };
-
-  // Fonction pour afficher les étoiles
-  const renderStars = (rating: number) => {
-    return (
-      <div className="review-stars">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <svg
-            key={star}
-            viewBox="0 0 13 12"
-            width="14"
-            height="14"
-            fill={star <= rating ? "#6C5CE7" : "#E5E7EB"}
-          >
-            <path
-              fillRule="evenodd"
-              d="M6.5 9.644L10.517 12 9.451 7.56 13 4.573l-4.674-.386L6.5 0 4.673 4.187 0 4.573 3.549 7.56 2.483 12 6.5 9.644z"
-            />
-          </svg>
-        ))}
-      </div>
-    );
+    dispatch(addReview(newReview));
   };
 
   return (
     <div className="vacancy-page">
 
-      <header className="header">
-        <div className="container">
-          <Logo />
-        </div>
-      </header>
+      {/* HEADER */}
+      <Header />
 
       {/* HERO SECTION */}
       <div className="vacancy-hero">
@@ -119,7 +82,7 @@ export default function VacancyPage({ vacancies }: VacancyPageProps) {
               </svg>
               Сохранить
             </button>
-            <div className="vacancy-salary-big">{vacancy.salary.toLocaleString('ru')} ₽/мес</div>
+            <div className="vacancy-salary-big">{formatSalary(vacancy.salary)}/мес</div>
           </div>
         </div>
       </div>
@@ -154,72 +117,39 @@ export default function VacancyPage({ vacancies }: VacancyPageProps) {
             </ul>
           </div>
 
-          {/* SECTION AVIS - NOUVEAU */}
-          <div className="vacancy-card-block">
-            <div className="vacancy-card-block__title">
-              Отзывы о компании
-              <span style={{ fontSize: '14px', color: 'var(--gray-text)', fontWeight: '400', marginLeft: '8px' }}>
-                ({reviews.length} отзывов)
-              </span>
-            </div>
-
-            {reviews.map((review) => (
-              <div key={review.id} className="review-item">
-                <img className="review-avatar" src={review.avatar} alt={review.author} />
-                <div style={{ flex: 1 }}>
-                  <div className="review-author">{review.author}</div>
-                  {renderStars(review.rating)}
-                  <div className="review-date">{review.date}</div>
-                  <p className="review-text">{review.text}</p>
-                </div>
-              </div>
-            ))}
-
-            {/* Formulaire d'avis */}
-            <ReviewForm 
-              companyName={vacancy.company} 
-              onSubmit={handleAddReview} 
-            />
-          </div>
+          {/* SECTION AVIS */}
+          <ReviewList reviews={allReviews} />
+          
+          {/* FORMULAIRE D'AVIS */}
+          {isAuthenticated ? (
+            <ReviewForm onSubmit={handleAddReview} />
+          ) : (
+            <LoginPrompt />
+          )}
 
         </div>
 
         {/* SIDEBAR */}
         <div className="vacancy-sidebar">
-          <div className="vacancy-info-card">
-            <div className="vacancy-info-card__title">Детали вакансии</div>
-            <div className="vacancy-info-row">
-              <span className="vacancy-info-row__label">Зарплата</span>
-              <span className="vacancy-info-row__value" style={{color: "var(--accent)"}}>
-                {vacancy.salary.toLocaleString('ru')} ₽/мес
-              </span>
-            </div>
-            <div className="vacancy-info-row">
-              <span className="vacancy-info-row__label">Формат</span>
-              <span className="vacancy-info-row__value">{vacancy.type}</span>
-            </div>
-            <div className="vacancy-info-row">
-              <span className="vacancy-info-row__label">Категория</span>
-              <span className="vacancy-info-row__value">{vacancy.category}</span>
-            </div>
-            <div className="vacancy-info-row">
-              <span className="vacancy-info-row__label">Рейтинг компании</span>
-              <span className="vacancy-info-row__value">⭐ {vacancy.rating}</span>
-            </div>
-          </div>
+          
+          {/* COMPOSANT DÉTAILS VACANCE */}
+          <VacancyDetailsCard
+            salary={vacancy.salary}
+            type={vacancy.type}
+            employment={vacancy.employment}
+            experience={vacancy.experience}
+            city={vacancy.city}
+            rating={vacancy.rating}
+          />
 
-          <div className="vacancy-info-card">
-            <div className="vacancy-info-card__title">О компании</div>
-            <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px'}}>
-              <img src={vacancy.logo} alt={vacancy.company} style={{width: '40px', height: '40px', borderRadius: '8px', border: '1px solid var(--gray-border)'}} />
-              <div>
-                <div style={{fontWeight: '700', fontSize: '15px'}}>{vacancy.company}</div>
-                <div style={{fontSize: '13px', color: 'var(--gray-text)'}}>IT / Технологии</div>
-              </div>
-            </div>
-          </div>
+          {/* COMPOSANT INFO COMPANY */}
+          <CompanyInfoCard companyInfo={vacancy.companyInfo} />
+
         </div>
       </div>
+
+      {/* SIMILAR VACANCIES SECTION */}
+      <SimilarVacancies vacancies={similarVacancies} />
 
       {/* FOOTER */}
       <footer className="footer">

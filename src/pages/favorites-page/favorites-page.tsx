@@ -1,121 +1,129 @@
-import { useState } from "react";
-import { Logo } from "../../components/logo/logo";
-import { FavoriteCardList } from "../../components/favorite-card-list/favorite-card-list";
-import { VacanciesList } from "../../types/vacancy";
-
-// Données temporaires pour les favoris (plus tard viendront du state global ou de l'API)
-const initialFavorites: VacanciesList[] = [
-  {
-    id: '1',
-    title: 'React-разработчик',
-    company: 'Яндекс',
-    category: 'frontend',
-    salary: 280000,
-    type: 'Гибрид',
-    tags: ['React', 'TypeScript', 'Redux'],
-    rating: 4.8,
-    isPopular: true,
-    isFavorite: true,
-    logo: '/img/yandex.svg',
-  },
-  {
-    id: '2',
-    title: 'Vue.js Developer',
-    company: 'VK',
-    category: 'frontend',
-    salary: 220000,
-    type: 'Удалённо',
-    tags: ['Vue 3', 'JavaScript', 'Pinia'],
-    rating: 4.5,
-    isPopular: false,
-    isFavorite: true,
-    logo: '/img/vk.svg',
-  },
-  {
-    id: '5',
-    title: 'Python Backend Engineer',
-    company: 'Ozon',
-    category: 'backend',
-    salary: 260000,
-    type: 'Удалённо',
-    tags: ['Python', 'FastAPI', 'PostgreSQL'],
-    rating: 4.6,
-    isPopular: false,
-    isFavorite: true,
-    logo: '/img/ozon.svg',
-  },
-];
+import { useAppSelector, useAppDispatch } from "../../hooks";
+import { toggleFavorite } from "../../store/app-slice";
+import { Header } from "../../components/header/header";
+import { EmptyFavorites } from "../../components/empty-favorites/empty-favorites";
+import { groupByCategory, getCategoryTitle, formatSalary } from "../../utils";
+import { Link } from "react-router-dom";
 
 export default function FavoritesPage() {
-  const [favorites, setFavorites] = useState<VacanciesList[]>(initialFavorites);
-
+  const dispatch = useAppDispatch();
+  
+  // Récupérer toutes les vacances depuis Redux
+  const allVacancies = useAppSelector((state) => state.app.vacancies);
+  
+  // Filtrer les favoris
+  const favoriteVacancies = allVacancies.filter((v) => v.isFavorite);
+  
+  // Grouper les favoris par catégorie (utilisation de la fonction utilitaire)
+  const groupedFavorites = groupByCategory(favoriteVacancies);
+  
+  // Ordre des catégories pour l'affichage
+  const categoryOrder = ['frontend', 'backend', 'fullstack', 'mobile', 'devops'];
+  
   const handleRemoveFavorite = (id: string) => {
-    setFavorites(favorites.filter((fav) => fav.id !== id));
+    dispatch(toggleFavorite(id));
   };
 
-  // Grouper les favoris par catégorie
-  const groupedFavorites = favorites.reduce((acc, vacancy) => {
-    const category = vacancy.category;
-    if (!acc[category]) {
-      acc[category] = [];
-    }
-    acc[category].push(vacancy);
-    return acc;
-  }, {} as Record<string, VacanciesList[]>);
-
-  const categoryTitles: Record<string, string> = {
-    frontend: 'Frontend',
-    backend: 'Backend',
-    fullstack: 'Fullstack',
-    mobile: 'Mobile',
-    devops: 'DevOps',
-  };
+  if (favoriteVacancies.length === 0) {
+    return (
+      <div className="favorites-page">
+        <Header />
+        <main>
+          <EmptyFavorites />
+        </main>
+        <footer className="footer">
+          <div className="container">
+            <div className="logo-mark">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+                <path d="M6 9L9 12L14 8" stroke="#6C5CE7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className="logo-text">
+              <div className="logo-name">ДЕВРАБОТА</div>
+              <div className="logo-sub">IT ВАКАНСИИ</div>
+            </div>
+            <p className="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+          </div>
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className="favorites-page">
-
-      <header className="header">
-        <div className="container">
-          <Logo />
-        </div>
-      </header>
+      <Header />
 
       <main>
         <div className="favorites-body">
           <h1 className="favorites-title">Избранные вакансии</h1>
 
-          {Object.keys(groupedFavorites).length === 0 ? (
-            <div className="favorites-empty">
-              <div className="favorites-empty__icon">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" strokeWidth="1.5">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-              </div>
-              <h1 className="favorites-empty__title">Нет избранных вакансий</h1>
-              <p className="favorites-empty__text">Добавляйте интересные вакансии в избранное, нажимая на значок сердца на карточке</p>
-              <a href="/" className="favorites-empty__btn">Смотреть вакансии</a>
-            </div>
-          ) : (
-            Object.entries(groupedFavorites).map(([category, items]) => (
+          {categoryOrder.map((category) => {
+            const vacanciesInCategory = groupedFavorites[category];
+            if (!vacanciesInCategory || vacanciesInCategory.length === 0) {
+              return null;
+            }
+
+            return (
               <div key={category} className="favorites-group">
                 <div className="favorites-group__title">
-                  {categoryTitles[category] || category}
+                  {getCategoryTitle(category)}
                 </div>
-                <FavoriteCardList 
-                  favorites={items} 
-                  onRemove={handleRemoveFavorite} 
-                />
+                <div className="fav-grid">
+                  {vacanciesInCategory.map((vacancy) => (
+                    <div key={vacancy.id} className="fav-card">
+                      <img 
+                        className="fav-card__logo" 
+                        src={vacancy.logo} 
+                        alt={vacancy.company} 
+                      />
+                      <div className="fav-card__info">
+                        <div className="fav-card__company">{vacancy.company}</div>
+                        <div className="fav-card__title">
+                          <Link to={`/vacancy/${vacancy.id}`}>{vacancy.title}</Link>
+                        </div>
+                        <div className="fav-card__tags">
+                          {vacancy.tags.slice(0, 3).map((tag) => (
+                            <span key={tag} className="fav-card__tag">{tag}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="fav-card__salary">
+                        {formatSalary(vacancy.salary)}
+                      </div>
+                      <button 
+                        className="fav-card__remove-btn" 
+                        onClick={() => handleRemoveFavorite(vacancy.id)}
+                        title="Убрать из избранного"
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))
-          )}
+            );
+          })}
         </div>
       </main>
 
       <footer className="footer">
-        <Logo />
-        <p className="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+        <div className="container">
+          <div className="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="5" width="16" height="11" rx="2" fill="white"/>
+              <path d="M6 9L9 12L14 8" stroke="#6C5CE7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className="logo-text">
+            <div className="logo-name">ДЕВРАБОТА</div>
+            <div className="logo-sub">IT ВАКАНСИИ</div>
+          </div>
+          <p className="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
+        </div>
       </footer>
-
     </div>
   );
 }

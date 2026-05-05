@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useAppDispatch } from "../../hooks";
+import { toggleFavorite } from "../../store/app-slice";
 
 type VacancyCardProps = {
   id: string;
@@ -25,16 +27,33 @@ export function VacancyCard({
   isPopular,
   isFavorite
 }: VacancyCardProps) {
+  const dispatch = useAppDispatch();
+
+  const handleFavoriteClick = () => {
+    dispatch(toggleFavorite(id));
+  };
+
   return (
     <article className="job-card">
-      {/* POPULAR BADGE - Affiche seulement si isPopular est true */}
+      {/* POPULAR BADGE */}
       {isPopular && (
         <div className="job-card__premium">Популярное</div>
       )}
 
-      {/* BOOKMARK BUTTON */}
-      <button className={`job-card__bookmark-btn ${isFavorite ? 'is-saved' : ''}`}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill={isFavorite ? "#6C5CE7" : "none"} stroke="#6C5CE7" strokeWidth={1.8}>
+      {/* BOOKMARK BUTTON - Connecté à Redux */}
+      <button
+        className={`job-card__bookmark-btn ${isFavorite ? 'is-saved' : ''}`}
+        onClick={handleFavoriteClick}
+        title={isFavorite ? "Убрать из избранного" : "Добавить в избранное"}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill={isFavorite ? '#6C5CE7' : 'none'}
+          stroke={isFavorite ? 'none' : '#9CA3AF'}
+          strokeWidth="1.8"
+        >
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
       </button>
