@@ -3,7 +3,7 @@ import { VacanciesList } from '../types/vacancy';
 export const vacanciesList: VacanciesList[] = [
   // Frontend
   {
-    id: '1',
+    id: 1,
     title: 'React-разработчик',
     company: 'Яндекс',
     category: 'frontend',
@@ -19,7 +19,7 @@ export const vacanciesList: VacanciesList[] = [
     logo: '/img/yandex.svg',
   },
   {
-    id: '2',
+    id: 2,
     title: 'Vue.js Developer',
     company: 'VK',
     category: 'frontend',
@@ -35,7 +35,7 @@ export const vacanciesList: VacanciesList[] = [
     logo: '/img/vk.svg',
   },
   {
-    id: '3',
+    id: 3,
     title: 'Frontend Engineer',
     company: 'Авито',
     category: 'frontend',
@@ -52,7 +52,7 @@ export const vacanciesList: VacanciesList[] = [
   },
   // Backend
   {
-    id: '4',
+    id: 4,
     title: 'Python Backend Engineer',
     company: 'Ozon',
     category: 'backend',
@@ -68,7 +68,7 @@ export const vacanciesList: VacanciesList[] = [
     logo: '/img/ozon.svg',
   },
   {
-    id: '5',
+    id: 5,
     title: 'Java Backend Developer',
     company: 'Сбер',
     category: 'backend',
@@ -85,7 +85,7 @@ export const vacanciesList: VacanciesList[] = [
   },
   // Fullstack
   {
-    id: '6',
+    id: 6,
     title: 'Fullstack Developer',
     company: 'Тинькофф',
     category: 'fullstack',
@@ -102,7 +102,7 @@ export const vacanciesList: VacanciesList[] = [
   },
   // Mobile
   {
-    id: '7',
+    id: 7,
     title: 'iOS разработчик',
     company: 'Тинькофф',
     category: 'mobile',
@@ -119,7 +119,7 @@ export const vacanciesList: VacanciesList[] = [
   },
   // DevOps
   {
-    id: '8',
+    id: 8,
     title: 'DevOps Engineer',
     company: 'Wildberries',
     category: 'devops',
@@ -135,7 +135,7 @@ export const vacanciesList: VacanciesList[] = [
     logo: '/img/wb.svg',
   },
   {
-    id: '9',
+    id: 9,
     title: 'Android разработчик',
     company: 'VK',
     category: 'mobile',
@@ -151,7 +151,7 @@ export const vacanciesList: VacanciesList[] = [
     logo: '/img/vk.svg',
   },
   {
-    id: '10',
+    id: 10,
     title: 'Fullstack Developer (Node.js/React)',
     company: 'Авито',
     category: 'fullstack',

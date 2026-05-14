@@ -1,4 +1,3 @@
-
 const AppRoute = {
   Main: '/',
   Login: '/login',
@@ -33,12 +32,25 @@ const CATEGORY_LABELS: Record<CategoryType, string> = {
 
 const DEFAULT_CATEGORY = Category.Frontend;
 
+// Routes API (selon le document)
+const APIRoute = {
+  Vacancies: '/vacancies',
+  Vacancy: '/vacancies/:id',
+  Similar: '/vacancies/:id/similar',
+  Favorite: '/favorite',
+  FavoriteById: '/favorite/:id',
+  Comments: '/comments/:id',
+  Login: '/login',
+  Logout: '/logout',
+} as const;
+
 export { 
   AppRoute, 
   AuthorizationStatus, 
   Category, 
   CATEGORY_LABELS, 
-  DEFAULT_CATEGORY 
+  DEFAULT_CATEGORY,
+  APIRoute
 };
 
 export type { CategoryType };

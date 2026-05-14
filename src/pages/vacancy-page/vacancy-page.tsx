@@ -11,6 +11,7 @@ import { VacancyDetailsCard } from "../../components/vacancy-details-card/vacanc
 import { CompanyInfoCard } from "../../components/company-info-card/company-info-card";
 import { SimilarVacancies } from "../../components/similar-vacancies/similar-vacancies";
 import { getSimilarVacancies, formatSalary } from "../../utils";
+import { LoadingPage } from "../../components/loading-page/loading-page";
 
 export default function VacancyPage() {
   const { id } = useParams<{ id: string }>();
@@ -18,21 +19,35 @@ export default function VacancyPage() {
   
   // Lire les données depuis Redux
   const allVacancies = useAppSelector((state) => state.app.vacancies);
-  
-  // Vérifier que id existe avant de chercher
-  const vacancy = id ? allVacancies.find((v) => v.id === id) : undefined;
+  const isLoading = useAppSelector((state) => state.app.isVacanciesLoading);
   const allReviews = useAppSelector((state) => state.app.reviews);
   
-  // Filtrer les similarités - vérifier que vacancy existe
-  const similarVacancies = vacancy && id
-    ? getSimilarVacancies(allVacancies, id, vacancy.category, 3)
+  // Convertir l'ID en nombre
+  const numericId = id ? parseInt(id, 10) : undefined;
+  
+  // Trouver la vacance dans le store
+  const vacancy = numericId ? allVacancies.find((v) => v.id === numericId) : undefined;
+  
+  // Filtrer les similarités
+  const similarVacancies = vacancy && numericId
+    ? getSimilarVacancies(allVacancies, numericId.toString(), vacancy.category, 3)
     : [];
   
   // Simulation du statut d'authentification
-  const isAuthenticated = false; // Changer à true pour tester la connexion et envoyer les commentaires
+  const isAuthenticated = true;
+  
+  // Afficher le chargement
+  if (isLoading && allVacancies.length === 0) {
+    return <LoadingPage />;
+  }
+  
+  // Si la vacance n'existe pas
+  if (!vacancy && !isLoading && allVacancies.length > 0) {
+    return <Navigate to={AppRoute.NotFound} />;
+  }
   
   if (!vacancy) {
-    return <Navigate to={AppRoute.NotFound} />;
+    return <LoadingPage />;
   }
 
   const handleAddReview = (rating: number, text: string) => {
@@ -49,11 +64,8 @@ export default function VacancyPage() {
 
   return (
     <div className="vacancy-page">
-
-      {/* HEADER */}
       <Header />
 
-      {/* HERO SECTION */}
       <div className="vacancy-hero">
         <div className="vacancy-hero__inner">
           <div className="vacancy-hero__top">
@@ -87,17 +99,13 @@ export default function VacancyPage() {
         </div>
       </div>
 
-      {/* BODY SECTION */}
       <div className="vacancy-body">
         <div className="vacancy-main">
-          
-          {/* DESCRIPTION */}
           <div className="vacancy-card-block">
             <div className="vacancy-card-block__title">О вакансии</div>
             <p className="vacancy-desc">{vacancy.description}</p>
           </div>
 
-          {/* REQUIREMENTS */}
           <div className="vacancy-card-block">
             <div className="vacancy-card-block__title">Требования</div>
             <ul className="vacancy-list">
@@ -107,7 +115,6 @@ export default function VacancyPage() {
             </ul>
           </div>
 
-          {/* DUTIES */}
           <div className="vacancy-card-block">
             <div className="vacancy-card-block__title">Обязанности</div>
             <ul className="vacancy-list">
@@ -117,22 +124,16 @@ export default function VacancyPage() {
             </ul>
           </div>
 
-          {/* SECTION AVIS */}
           <ReviewList reviews={allReviews} />
           
-          {/* FORMULAIRE D'AVIS */}
           {isAuthenticated ? (
             <ReviewForm onSubmit={handleAddReview} />
           ) : (
             <LoginPrompt />
           )}
-
         </div>
 
-        {/* SIDEBAR */}
         <div className="vacancy-sidebar">
-          
-          {/* COMPOSANT DÉTAILS VACANCE */}
           <VacancyDetailsCard
             salary={vacancy.salary}
             type={vacancy.type}
@@ -141,22 +142,22 @@ export default function VacancyPage() {
             city={vacancy.city}
             rating={vacancy.rating}
           />
-
-          {/* COMPOSANT INFO COMPANY */}
+          {/* companyInfo est maintenant toujours défini */}
           <CompanyInfoCard companyInfo={vacancy.companyInfo} />
-
         </div>
       </div>
 
-      {/* SIMILAR VACANCIES SECTION */}
       <SimilarVacancies vacancies={similarVacancies} />
 
-      {/* FOOTER */}
       <footer className="footer">
         <Logo />
         <p className="footer__copyright">© 2026 ДевРабота — IT вакансии</p>
       </footer>
-
     </div>
   );
 }
+
+
+// https://mindrise.mekerial.ru/api               les liens a ouvrir(doc Swagger UI)
+// https://mindrise.mekerial.ru/vacancies/1    ou 2,3,etc         le lien pour le server
+// https://mindrise.mekerial.ru/vacancies          le lien general pour le server

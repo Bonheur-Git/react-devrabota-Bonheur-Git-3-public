@@ -1,4 +1,3 @@
-
 export type CompanyInfo = {
   name: string;
   logo: string;
@@ -7,14 +6,14 @@ export type CompanyInfo = {
 };
 
 export type FullVacancy = {
-  id: string;
+  id: number;
   title: string;
   company: string;
   category: 'frontend' | 'backend' | 'fullstack' | 'mobile' | 'devops';
   salary: number;
-  type: string; // Офис | Удаленно | Гибрид
-  employment: string; // Полная занятость | Частичная занятость
-  experience: string; // Опыт работы
+  type: string;
+  employment: string;
+  experience: string;
   city: string;
   tags: string[];
   rating: number;
@@ -25,11 +24,16 @@ export type FullVacancy = {
   requirements: string[];
   duties: string[];
   companyInfo: CompanyInfo;
+  // Champs supplémentaires de l'API (pour compatibilité)
+  companyName?: string;
+  companyLogo?: string;
+  companyCategory?: string;
+  companyDescription?: string;
+  createdAt?: string;
 };
 
-// Type pour la liste des vacances (utilisé dans VacancyList)
 export type VacanciesList = {
-  id: string;
+  id: number;
   title: string;
   company: string;
   category: string;

@@ -4,7 +4,7 @@ import { VacanciesList } from "../../types/vacancy";
 
 type FavoriteCardListProps = {
   favorites: VacanciesList[];
-  onRemove: (id: string) => void;
+  onRemove: (id: number) => void;  // Changé: string → number
 };
 
 export function FavoriteCardList({ favorites, onRemove }: FavoriteCardListProps) {

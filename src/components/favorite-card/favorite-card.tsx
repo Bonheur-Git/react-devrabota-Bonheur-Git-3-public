@@ -3,7 +3,7 @@ import { VacanciesList } from "../../types/vacancy";
 
 type FavoriteCardProps = {
   vacancy: VacanciesList;
-  onRemove: (id: string) => void;
+  onRemove: (id: number) => void;  // Changé: string → number
 };
 
 export function FavoriteCard({ vacancy, onRemove }: FavoriteCardProps) {
@@ -24,7 +24,7 @@ export function FavoriteCard({ vacancy, onRemove }: FavoriteCardProps) {
       <div className="fav-card__salary">{vacancy.salary.toLocaleString('ru')} ₽</div>
       <button 
         className="fav-card__remove-btn" 
-        onClick={() => onRemove(vacancy.id)}
+        onClick={() => onRemove(vacancy.id)}  // vacancy.id est number
         title="Убрать из избранного"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">

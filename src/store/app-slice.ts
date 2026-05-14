@@ -1,30 +1,42 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { FullVacancy } from '../types/vacancy';
 import { Review } from '../types/review';
-import { CategoryType, DEFAULT_CATEGORY } from '../const';
-import { vacancies } from '../mocks/vacancies';
-import { reviews } from '../mocks/reviews';
+import { CategoryType, DEFAULT_CATEGORY, AuthorizationStatus } from '../const';
+import { getLocalLogoUrl } from '../utils';
+
+// Type pour AuthorizationStatus (comme CategoryType)
+type AuthorizationStatusType = typeof AuthorizationStatus[keyof typeof AuthorizationStatus];
 
 type AppState = {
   currentCategory: CategoryType;
   vacancies: FullVacancy[];
   reviews: Review[];
+  authorizationStatus: AuthorizationStatusType;
+  userEmail: string | null;
+  isVacanciesLoading: boolean;
+  error: string | null;
 };
 
 const initialState: AppState = {
   currentCategory: DEFAULT_CATEGORY,
-  vacancies: vacancies,
-  reviews: reviews,
+  vacancies: [],
+  reviews: [],
+  authorizationStatus: AuthorizationStatus.Unknown,
+  userEmail: null,
+  isVacanciesLoading: false,
+  error: null,
 };
 
 const appSlice = createSlice({
   name: 'app',
   initialState,
   reducers: {
+    // Actions existantes
     changeCategory: (state, action: PayloadAction<CategoryType>) => {
       state.currentCategory = action.payload;
     },
-    toggleFavorite: (state, action: PayloadAction<string>) => {
+    
+    toggleFavorite: (state, action: PayloadAction<number>) => {
       const vacancy = state.vacancies.find(
         (v) => v.id === action.payload
       );
@@ -32,11 +44,91 @@ const appSlice = createSlice({
         vacancy.isFavorite = !vacancy.isFavorite;
       }
     },
+    
     addReview: (state, action: PayloadAction<Review>) => {
-      state.reviews.unshift(action.payload); // Ajoute en haut de la liste
+      state.reviews.unshift(action.payload);
+    },
+    
+    // NOUVELLES ACTIONS POUR L'API
+    setVacancies: (state, action: PayloadAction<FullVacancy[]>) => {
+      // Remplacer les URLs des logos par les chemins locaux
+      // et créer companyInfo à partir des champs de l'API
+      const vacanciesWithLocalLogos = action.payload.map(vacancy => {
+        const localLogo = getLocalLogoUrl(vacancy.company);
+        
+        // Créer companyInfo à partir des données de l'API
+        const companyInfo = {
+          name: vacancy.companyName || vacancy.company,
+          logo: localLogo,
+          category: vacancy.companyCategory || 'IT / Технологии',
+          description: vacancy.companyDescription || 'Крупная IT-компания, лидер в своей отрасли.'
+        };
+        
+        return {
+          ...vacancy,
+          logo: localLogo,
+          companyInfo: companyInfo
+        };
+      });
+      state.vacancies = vacanciesWithLocalLogos;
+    },
+    
+    addVacancy: (state, action: PayloadAction<FullVacancy>) => {
+      const exists = state.vacancies.some((v) => v.id === action.payload.id);
+      if (!exists) {
+        const localLogo = getLocalLogoUrl(action.payload.company);
+        const companyInfo = {
+          name: action.payload.companyName || action.payload.company,
+          logo: localLogo,
+          category: action.payload.companyCategory || 'IT / Технологии',
+          description: action.payload.companyDescription || 'Крупная IT-компания, лидер в своей отрасли.'
+        };
+        
+        const vacancyWithLocalLogo = {
+          ...action.payload,
+          logo: localLogo,
+          companyInfo: companyInfo
+        };
+        state.vacancies.push(vacancyWithLocalLogo);
+      }
+    },
+    
+    setReviews: (state, action: PayloadAction<Review[]>) => {
+      state.reviews = action.payload;
+    },
+    
+    setAuthorizationStatus: (state, action: PayloadAction<AuthorizationStatusType>) => {
+      state.authorizationStatus = action.payload;
+    },
+    
+    setUserEmail: (state, action: PayloadAction<string | null>) => {
+      state.userEmail = action.payload;
+    },
+    
+    setVacanciesLoading: (state, action: PayloadAction<boolean>) => {
+      state.isVacanciesLoading = action.payload;
+    },
+    
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
     },
   },
 });
 
-export const { changeCategory, toggleFavorite, addReview } = appSlice.actions;
+// Export des actions
+export const { 
+  changeCategory, 
+  toggleFavorite, 
+  addReview,
+  setVacancies,
+  addVacancy,
+  setReviews,
+  setAuthorizationStatus,
+  setUserEmail,
+  setVacanciesLoading,
+  setError
+} = appSlice.actions;
+
+// Export du reducer
+export const appReducer = appSlice.reducer;
 export default appSlice.reducer;

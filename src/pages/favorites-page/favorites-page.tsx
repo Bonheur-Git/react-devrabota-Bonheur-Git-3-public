@@ -14,13 +14,14 @@ export default function FavoritesPage() {
   // Filtrer les favoris
   const favoriteVacancies = allVacancies.filter((v) => v.isFavorite);
   
-  // Grouper les favoris par catégorie (utilisation de la fonction utilitaire)
+  // Grouper les favoris par catégorie
   const groupedFavorites = groupByCategory(favoriteVacancies);
   
   // Ordre des catégories pour l'affichage
   const categoryOrder = ['frontend', 'backend', 'fullstack', 'mobile', 'devops'];
   
-  const handleRemoveFavorite = (id: string) => {
+  // handleRemoveFavorite reçoit un number (car toggleFavorite attend un number)
+  const handleRemoveFavorite = (id: number) => {
     dispatch(toggleFavorite(id));
   };
 
@@ -93,7 +94,7 @@ export default function FavoritesPage() {
                       </div>
                       <button 
                         className="fav-card__remove-btn" 
-                        onClick={() => handleRemoveFavorite(vacancy.id)}
+                        onClick={() => handleRemoveFavorite(vacancy.id)}  // vacancy.id est number
                         title="Убрать из избранного"
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">

@@ -3,7 +3,7 @@ import { FullVacancy } from '../types/vacancy';
 export const vacancies: FullVacancy[] = [
   // 1. Frontend - Яндекс
   {
-    id: '1',
+    id: 1,
     title: 'React-разработчик',
     company: 'Яндекс',
     category: 'frontend',
@@ -40,7 +40,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 2. Frontend - VK
   {
-    id: '2',
+    id: 2,
     title: 'Vue.js Developer',
     company: 'VK',
     category: 'frontend',
@@ -76,7 +76,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 3. Frontend - Авито
   {
-    id: '3',
+    id: 3,
     title: 'Frontend Engineer',
     company: 'Авито',
     category: 'frontend',
@@ -112,7 +112,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 4. Backend - Ozon
   {
-    id: '4',
+    id: 4,
     title: 'Python Backend Engineer',
     company: 'Ozon',
     category: 'backend',
@@ -148,7 +148,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 5. Backend - Сбер
   {
-    id: '5',
+    id: 5,
     title: 'Java Backend Developer',
     company: 'Сбер',
     category: 'backend',
@@ -184,7 +184,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 6. Fullstack - Тинькофф
   {
-    id: '6',
+    id: 6,
     title: 'Fullstack Developer',
     company: 'Тинькофф',
     category: 'fullstack',
@@ -220,7 +220,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 7. Mobile - Тинькофф (iOS)
   {
-    id: '7',
+    id: 7,
     title: 'iOS разработчик',
     company: 'Тинькофф',
     category: 'mobile',
@@ -256,7 +256,7 @@ export const vacancies: FullVacancy[] = [
   },
   // 8. DevOps - Wildberries
   {
-    id: '8',
+    id: 8,
     title: 'DevOps Engineer',
     company: 'Wildberries',
     category: 'devops',
