@@ -32,7 +32,7 @@ const CATEGORY_LABELS: Record<CategoryType, string> = {
 
 const DEFAULT_CATEGORY = Category.Frontend;
 
-// Routes API (selon le document)
+// Routes API
 const APIRoute = {
   Vacancies: '/vacancies',
   Vacancy: '/vacancies/:id',

@@ -1,9 +1,10 @@
 import { useParams, Navigate } from "react-router-dom";
+import { useEffect } from "react";
 import { Header } from "../../components/header/header";
 import { Logo } from "../../components/logo/logo";
-import { AppRoute } from "../../const";
+import { AppRoute, AuthorizationStatus } from "../../const";
 import { useAppSelector, useAppDispatch } from "../../hooks";
-import { addReview } from "../../store/app-slice";
+import { fetchReviewsAction } from "../../store/api-actions";
 import { ReviewList } from "../../components/review-list/review-list";
 import { ReviewForm } from "../../components/review-form/review-form";
 import { LoginPrompt } from "../../components/login-prompt/login-prompt";
@@ -21,6 +22,7 @@ export default function VacancyPage() {
   const allVacancies = useAppSelector((state) => state.app.vacancies);
   const isLoading = useAppSelector((state) => state.app.isVacanciesLoading);
   const allReviews = useAppSelector((state) => state.app.reviews);
+  const authStatus = useAppSelector((state) => state.app.authorizationStatus);
   
   // Convertir l'ID en nombre
   const numericId = id ? parseInt(id, 10) : undefined;
@@ -28,13 +30,17 @@ export default function VacancyPage() {
   // Trouver la vacance dans le store
   const vacancy = numericId ? allVacancies.find((v) => v.id === numericId) : undefined;
   
+  // Charger les avis au montage du composant
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchReviewsAction(id));
+    }
+  }, [id, dispatch]);
+  
   // Filtrer les similarités
   const similarVacancies = vacancy && numericId
     ? getSimilarVacancies(allVacancies, numericId.toString(), vacancy.category, 3)
     : [];
-  
-  // Simulation du statut d'authentification
-  const isAuthenticated = true;
   
   // Afficher le chargement
   if (isLoading && allVacancies.length === 0) {
@@ -49,18 +55,6 @@ export default function VacancyPage() {
   if (!vacancy) {
     return <LoadingPage />;
   }
-
-  const handleAddReview = (rating: number, text: string) => {
-    const newReview = {
-      id: Date.now().toString(),
-      author: "Пользователь",
-      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
-      rating: rating,
-      date: new Date().toLocaleDateString('ru', { month: 'long', year: 'numeric' }),
-      text: text,
-    };
-    dispatch(addReview(newReview));
-  };
 
   return (
     <div className="vacancy-page">
@@ -124,10 +118,12 @@ export default function VacancyPage() {
             </ul>
           </div>
 
+          {/* Section des avis - chargée depuis le serveur */}
           <ReviewList reviews={allReviews} />
           
-          {isAuthenticated ? (
-            <ReviewForm onSubmit={handleAddReview} />
+          {/* Formulaire d'avis - uniquement pour utilisateur connecté */}
+          {authStatus === AuthorizationStatus.Auth ? (
+            <ReviewForm vacancyId={id!} />
           ) : (
             <LoginPrompt />
           )}
@@ -142,7 +138,6 @@ export default function VacancyPage() {
             city={vacancy.city}
             rating={vacancy.rating}
           />
-          {/* companyInfo est maintenant toujours défini */}
           <CompanyInfoCard companyInfo={vacancy.companyInfo} />
         </div>
       </div>
@@ -156,8 +151,3 @@ export default function VacancyPage() {
     </div>
   );
 }
-
-
-// https://mindrise.mekerial.ru/api               les liens a ouvrir(doc Swagger UI)
-// https://mindrise.mekerial.ru/vacancies/1    ou 2,3,etc         le lien pour le server
-// https://mindrise.mekerial.ru/vacancies          le lien general pour le server

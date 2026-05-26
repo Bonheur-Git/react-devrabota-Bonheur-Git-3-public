@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { useAppSelector, useAppDispatch } from "../../hooks";
-import { toggleFavorite } from "../../store/app-slice";
+import { toggleFavoriteAction, fetchFavoritesAction } from "../../store/api-actions";
+import { AuthorizationStatus } from "../../const";
 import { Header } from "../../components/header/header";
 import { EmptyFavorites } from "../../components/empty-favorites/empty-favorites";
 import { groupByCategory, getCategoryTitle, formatSalary } from "../../utils";
@@ -8,11 +10,16 @@ import { Link } from "react-router-dom";
 export default function FavoritesPage() {
   const dispatch = useAppDispatch();
   
-  // Récupérer toutes les vacances depuis Redux
-  const allVacancies = useAppSelector((state) => state.app.vacancies);
+  // Récupérer les favoris depuis le store (depuis l'API)
+  const favoriteVacancies = useAppSelector((state) => state.app.favoriteVacancies);
+  const authStatus = useAppSelector((state) => state.app.authorizationStatus);
   
-  // Filtrer les favoris
-  const favoriteVacancies = allVacancies.filter((v) => v.isFavorite);
+  // Charger les favoris au montage du composant
+  useEffect(() => {
+    if (authStatus === AuthorizationStatus.Auth) {
+      dispatch(fetchFavoritesAction());
+    }
+  }, [dispatch, authStatus]);
   
   // Grouper les favoris par catégorie
   const groupedFavorites = groupByCategory(favoriteVacancies);
@@ -20,9 +27,12 @@ export default function FavoritesPage() {
   // Ordre des catégories pour l'affichage
   const categoryOrder = ['frontend', 'backend', 'fullstack', 'mobile', 'devops'];
   
-  // handleRemoveFavorite reçoit un number (car toggleFavorite attend un number)
   const handleRemoveFavorite = (id: number) => {
-    dispatch(toggleFavorite(id));
+    dispatch(toggleFavoriteAction(id));
+    // Après suppression, recharger la liste des favoris
+    setTimeout(() => {
+      dispatch(fetchFavoritesAction());
+    }, 100);
   };
 
   if (favoriteVacancies.length === 0) {
@@ -94,7 +104,7 @@ export default function FavoritesPage() {
                       </div>
                       <button 
                         className="fav-card__remove-btn" 
-                        onClick={() => handleRemoveFavorite(vacancy.id)}  // vacancy.id est number
+                        onClick={() => handleRemoveFavorite(vacancy.id)}
                         title="Убрать из избранного"
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">

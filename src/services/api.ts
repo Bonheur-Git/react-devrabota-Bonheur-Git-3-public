@@ -1,5 +1,7 @@
 import axios from 'axios';
-import { getToken } from './token.ts';
+import { getToken } from './token';
+import { StatusCodes } from 'http-status-codes';
+import { processErrorHandle } from './process-error-handle';
 
 // Configuration du serveur
 const BACKEND_URL = 'https://mindrise.mekerial.ru';
@@ -23,6 +25,18 @@ export const createAPI = () => {
       return config;
     },
     (error) => Promise.reject(error)
+  );
+
+  // Intercepteur pour gérer les erreurs serveur
+  api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      const { response } = error;
+      if (response && response.status !== StatusCodes.UNAUTHORIZED) {
+        processErrorHandle(response.data?.message ?? 'Ошибка сервера');
+      }
+      return Promise.reject(error);
+    }
   );
 
   return api;

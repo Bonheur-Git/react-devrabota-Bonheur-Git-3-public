@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
-import { useAppDispatch } from "../../hooks";
-import { toggleFavorite } from "../../store/app-slice";
+import { Link, useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../hooks";
+import { toggleFavoriteAction } from "../../store/api-actions";
+import { AuthorizationStatus, AppRoute } from "../../const";
 
 type VacancyCardProps = {
-  id: number;  // ⚠️ number (pas string)
+  id: number;
   title: string;
   company: string;
   salary: number;
@@ -27,10 +28,18 @@ export function VacancyCard({
   isPopular,
   isFavorite
 }: VacancyCardProps) {
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const authStatus = useAppSelector((state) => state.app.authorizationStatus);
 
   const handleFavoriteClick = () => {
-    dispatch(toggleFavorite(id));  // ✅ id est number
+    // Vérifier si l'utilisateur est authentifié
+    if (authStatus !== AuthorizationStatus.Auth) {
+      navigate(AppRoute.Login);
+      return;
+    }
+    // Envoyer la requête au serveur
+    dispatch(toggleFavoriteAction(id));
   };
 
   return (

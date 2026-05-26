@@ -1,7 +1,31 @@
-import { Logo } from "../../components/logo/logo";
-import { Link } from "react-router-dom";
+import { useRef, FormEvent } from 'react';
+import { Navigate, Link } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { loginAction } from '../../store/api-actions';
+import { AppRoute, AuthorizationStatus } from '../../const';
+import { Logo } from '../../components/logo/logo';
 
 export default function LoginPage() {
+  const loginRef = useRef<HTMLInputElement | null>(null);
+  const passwordRef = useRef<HTMLInputElement | null>(null);
+  const dispatch = useAppDispatch();
+  const authStatus = useAppSelector((state) => state.app.authorizationStatus);
+
+  // Redirection si déjà authentifié
+  if (authStatus === AuthorizationStatus.Auth) {
+    return <Navigate to={AppRoute.Main} />;
+  }
+
+  const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
+    evt.preventDefault();
+    if (loginRef.current && passwordRef.current) {
+      dispatch(loginAction({
+        email: loginRef.current.value,
+        password: passwordRef.current.value,
+      }));
+    }
+  };
+
   return (
     <div className="page--gray">
 
@@ -20,15 +44,27 @@ export default function LoginPage() {
               Войдите, чтобы сохранять вакансии и откликаться на них
             </p>
 
-            <form>
+            <form onSubmit={handleSubmit}>
               <div className="form__group">
                 <label className="form__label">Email</label>
-                <input className="form__input" type="email" placeholder="example@mail.ru" required />
+                <input
+                  ref={loginRef}
+                  className="form__input"
+                  type="email"
+                  placeholder="example@mail.ru"
+                  required
+                />
               </div>
 
               <div className="form__group">
                 <label className="form__label">Пароль</label>
-                <input className="form__input" type="password" placeholder="Введите пароль" required />
+                <input
+                  ref={passwordRef}
+                  className="form__input"
+                  type="password"
+                  placeholder="Введите пароль"
+                  required
+                />
               </div>
 
               <button className="form__submit" type="submit">Войти</button>

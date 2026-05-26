@@ -10,6 +10,7 @@ type AuthorizationStatusType = typeof AuthorizationStatus[keyof typeof Authoriza
 type AppState = {
   currentCategory: CategoryType;
   vacancies: FullVacancy[];
+  favoriteVacancies: FullVacancy[];  // NOUVEAU - pour les favoris du serveur
   reviews: Review[];
   authorizationStatus: AuthorizationStatusType;
   userEmail: string | null;
@@ -20,6 +21,7 @@ type AppState = {
 const initialState: AppState = {
   currentCategory: DEFAULT_CATEGORY,
   vacancies: [],
+  favoriteVacancies: [],  // NOUVEAU
   reviews: [],
   authorizationStatus: AuthorizationStatus.Unknown,
   userEmail: null,
@@ -37,11 +39,25 @@ const appSlice = createSlice({
     },
     
     toggleFavorite: (state, action: PayloadAction<number>) => {
+      // Mettre à jour dans vacancies
       const vacancy = state.vacancies.find(
         (v) => v.id === action.payload
       );
       if (vacancy) {
         vacancy.isFavorite = !vacancy.isFavorite;
+      }
+      // Mettre à jour dans favoriteVacancies si présente
+      const favIndex = state.favoriteVacancies.findIndex(
+        (v) => v.id === action.payload
+      );
+      if (favIndex !== -1) {
+        state.favoriteVacancies.splice(favIndex, 1);
+      } else {
+        // Ajouter la vacance aux favoris
+        const vacancyToAdd = state.vacancies.find(v => v.id === action.payload);
+        if (vacancyToAdd) {
+          state.favoriteVacancies.push({ ...vacancyToAdd, isFavorite: true });
+        }
       }
     },
     
@@ -51,19 +67,14 @@ const appSlice = createSlice({
     
     // NOUVELLES ACTIONS POUR L'API
     setVacancies: (state, action: PayloadAction<FullVacancy[]>) => {
-      // Remplacer les URLs des logos par les chemins locaux
-      // et créer companyInfo à partir des champs de l'API
       const vacanciesWithLocalLogos = action.payload.map(vacancy => {
         const localLogo = getLocalLogoUrl(vacancy.company);
-        
-        // Créer companyInfo à partir des données de l'API
         const companyInfo = {
           name: vacancy.companyName || vacancy.company,
           logo: localLogo,
           category: vacancy.companyCategory || 'IT / Технологии',
           description: vacancy.companyDescription || 'Крупная IT-компания, лидер в своей отрасли.'
         };
-        
         return {
           ...vacancy,
           logo: localLogo,
@@ -71,6 +82,21 @@ const appSlice = createSlice({
         };
       });
       state.vacancies = vacanciesWithLocalLogos;
+    },
+    
+    // NOUVEAU: action pour mettre à jour les favoris depuis le serveur
+    setFavoriteVacancies: (state, action: PayloadAction<FullVacancy[]>) => {
+      const favoritesWithLocalLogos = action.payload.map(vacancy => ({
+        ...vacancy,
+        logo: getLocalLogoUrl(vacancy.company),
+        companyInfo: {
+          name: vacancy.companyName || vacancy.company,
+          logo: getLocalLogoUrl(vacancy.company),
+          category: vacancy.companyCategory || 'IT / Технологии',
+          description: vacancy.companyDescription || 'Крупная IT-компания, лидер в своей отрасли.'
+        }
+      }));
+      state.favoriteVacancies = favoritesWithLocalLogos;
     },
     
     addVacancy: (state, action: PayloadAction<FullVacancy>) => {
@@ -83,7 +109,6 @@ const appSlice = createSlice({
           category: action.payload.companyCategory || 'IT / Технологии',
           description: action.payload.companyDescription || 'Крупная IT-компания, лидер в своей отрасли.'
         };
-        
         const vacancyWithLocalLogo = {
           ...action.payload,
           logo: localLogo,
@@ -121,6 +146,7 @@ export const {
   toggleFavorite, 
   addReview,
   setVacancies,
+  setFavoriteVacancies,  // NOUVEAU
   addVacancy,
   setReviews,
   setAuthorizationStatus,

@@ -1,22 +1,29 @@
 import { useState } from 'react';
+import { useAppDispatch } from '../../hooks';
+import { addReviewAction } from '../../store/api-actions';
 
 type ReviewFormProps = {
-  onSubmit: (rating: number, text: string) => void;
+  vacancyId: string;
 };
 
-function ReviewForm({ onSubmit }: ReviewFormProps) {
+function ReviewForm({ vacancyId }: ReviewFormProps) {
+  const dispatch = useAppDispatch();
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [text, setText] = useState('');
 
-  // Validation : rating > 0 et texte entre 50 et 300 caractères
-  const isValid = rating > 0 && text.length >= 50 && text.length <= 300;
+  // Validation : rating > 0 et texte entre 10 et 500 caractères
+  const isValid = rating > 0 && text.length >= 10 && text.length <= 500;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValid) return;
     
-    onSubmit(rating, text);
+    dispatch(addReviewAction({
+      vacancyId,
+      rating,
+      text,
+    }));
     
     // Nettoyer le formulaire
     setRating(0);
@@ -57,15 +64,15 @@ function ReviewForm({ onSubmit }: ReviewFormProps) {
 
   // Obtenir le texte d'aide en fonction de la longueur du texte
   const getHelperText = () => {
-    if (text.length === 0) return 'Минимум 50 символов';
-    if (text.length < 50) return `Еще ${50 - text.length} символов (минимум 50)`;
-    if (text.length > 300) return `Превышено на ${text.length - 300} символов (максимум 300)`;
+    if (text.length === 0) return 'Минимум 10 символов';
+    if (text.length < 10) return `Еще ${10 - text.length} символов (минимум 10)`;
+    if (text.length > 500) return `Превышено на ${text.length - 500} символов (максимум 500)`;
     return '✓ Отлично!';
   };
 
   const helperTextColor = () => {
-    if (text.length >= 50 && text.length <= 300) return 'green';
-    if (text.length > 300) return 'red';
+    if (text.length >= 10 && text.length <= 500) return 'green';
+    if (text.length > 500) return 'red';
     return 'var(--gray-text)';
   };
 
@@ -80,11 +87,11 @@ function ReviewForm({ onSubmit }: ReviewFormProps) {
 
         <textarea
           className="review-textarea"
-          placeholder="Расскажите о работе в компании — атмосфера, задачи, рост... (от 50 до 300 символов)"
+          placeholder="Расскажите о работе в компании — атмосфера, задачи, рост... (от 10 до 500 символов)"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          minLength={50}
-          maxLength={300}
+          minLength={10}
+          maxLength={500}
         />
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
@@ -92,7 +99,7 @@ function ReviewForm({ onSubmit }: ReviewFormProps) {
             {getHelperText()}
           </span>
           <span style={{ fontSize: '12px', color: 'var(--gray-text)' }}>
-            {text.length}/300
+            {text.length}/500
           </span>
           <button 
             type="submit" 
